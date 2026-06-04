@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ห้องเรียนแนะแนว ม.6</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --card: #1c2330;
+    --border: #30363d;
+    --accent1: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #f78166;
+    --accent4: #d2a8ff;
+    --accent5: #ffa657;
+    --text: #e6edf3;
+    --muted: #8b949e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sarabun', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(88,166,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(88,166,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 56px;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(88,166,255,0.12);
+    border: 1px solid rgba(88,166,255,0.3);
+    color: var(--accent1);
+    font-family: 'Prompt', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Prompt', sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    background: linear-gradient(135deg, #e6edf3 0%, #58a6ff 60%, #d2a8ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 14px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    animation: fadeUp 0.6s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--card-accent, var(--accent1));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--card-accent, var(--accent1));
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card:nth-child(1) { --card-accent: var(--accent1); animation-delay: 0.1s; }
+  .card:nth-child(2) { --card-accent: var(--accent2); animation-delay: 0.2s; }
+  .card:nth-child(3) { --card-accent: var(--accent3); animation-delay: 0.3s; }
+  .card:nth-child(4) { --card-accent: var(--accent4); animation-delay: 0.4s; }
+  .card:nth-child(5) { --card-accent: var(--accent5); animation-delay: 0.5s; }
+
+  .icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    background: var(--card-bg, rgba(88,166,255,0.1));
+  }
+
+  .card:nth-child(1) .icon { background: rgba(88,166,255,0.12); }
+  .card:nth-child(2) .icon { background: rgba(63,185,80,0.12); }
+  .card:nth-child(3) .icon { background: rgba(247,129,102,0.12); }
+  .card:nth-child(4) .icon { background: rgba(210,168,255,0.12); }
+  .card:nth-child(5) .icon { background: rgba(255,166,87,0.12); }
+
+  .card-text { flex: 1; }
+
+  .card-title {
+    font-family: 'Prompt', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+
+  .card-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .arrow {
+    color: var(--muted);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    transition: transform 0.2s, color 0.2s;
+  }
+
+  .card:hover .arrow {
+    transform: translateX(4px);
+    color: var(--card-accent, var(--accent1));
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 56px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    animation: fadeUp 0.6s 0.6s ease both;
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="badge">🎓 ห้องเรียนแนะแนว</div>
+    <h1>สื่อการเรียนรู้<br>ชั้นมัธยมศึกษาปีที่ 6</h1>
+    <p class="subtitle">เลือกหัวข้อที่ต้องการเรียนรู้ด้านล่าง</p>
+  </div>
+
+  <div class="grid">
+
+    <a class="card" href="guidance_faculty_quiz_m6_v2.html">
+      <div class="icon">🏛️</div>
+      <div class="card-text">
+        <div class="card-title">แบบทดสอบค้นหาคณะที่ใช่</div>
+        <div class="card-desc">ค้นพบคณะที่เหมาะกับความสนใจและความถนัดของคุณ</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <a class="card" href="guidance_riasec_eq_m6.html">
+      <div class="icon">🧠</div>
+      <div class="card-text">
+        <div class="card-title">RIASEC & EQ Assessment</div>
+        <div class="card-desc">วิเคราะห์บุคลิกภาพด้านอาชีพและความฉลาดทางอารมณ์</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <a class="card" href="guidance_leadership_social_m6.html">
+      <div class="icon">🤝</div>
+      <div class="card-text">
+        <div class="card-title">ภาวะผู้นำและทักษะสังคม</div>
+        <div class="card-desc">ประเมินและพัฒนาทักษะความเป็นผู้นำและการทำงานร่วมกัน</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <a class="card" href="guidance_mental_health_m6.html">
+      <div class="icon">💚</div>
+      <div class="card-text">
+        <div class="card-title">สุขภาพจิตและความเป็นอยู่ที่ดี</div>
+        <div class="card-desc">ดูแลสุขภาพจิต รับมือกับความเครียดในช่วงเตรียมสอบ</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <a class="card" href="guidance_tcas_timeline_m6.html">
+      <div class="icon">📅</div>
+      <div class="card-text">
+        <div class="card-title">ไทม์ไลน์ TCAS</div>
+        <div class="card-desc">ตารางเวลาและขั้นตอนสำคัญของการสมัครเข้ามหาวิทยาลัย</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+  </div>
+
+  <div class="footer">
+    จัดทำโดย ครูแนะแนว &nbsp;·&nbsp; ม.6 &nbsp;·&nbsp; ปีการศึกษา 2568
+  </div>
+
+</div>
+</body>
+</html>
